@@ -9,21 +9,25 @@ class Iap < Formula
   # brew does not allow `url`/`sha256` inside an on_system block.
   # macOS is one universal (arm64 + x86_64) binary, so it needs no arch split.
   url on_system_conditional(
-    macos: "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.36.0/iap-5.36.0-darwin-universal.tar.xz",
+    macos: "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.37.0/iap-5.37.0-darwin-universal.tar.xz",
     linux: on_arch_conditional(
-      arm:   "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.36.0/iap-5.36.0-linux-arm64.tar.xz",
-      intel: "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.36.0/iap-5.36.0-linux-amd64.tar.xz",
+      arm:   "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.37.0/iap-5.37.0-linux-arm64.tar.xz",
+      intel: "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.37.0/iap-5.37.0-linux-amd64.tar.xz",
     ),
   )
-  version "5.36.0"
+  version "5.37.0"
   sha256 on_system_conditional(
-    macos: "cc28cbfe71983e5f8ea9264084bd713f8fe73478dc6e3b751cf28625bb708a14",
+    macos: "374d2feea2e67cceaf51cde82a97378553547672310d647f68ec6363b1df20f9",
     linux: on_arch_conditional(
-      arm:   "0dad21ffec0b40aee049db0369facc5d3b1383698e5e0238dbcb52f1457ff719",
-      intel: "1ead64a65c10e7917124e0f1a7da0fce0b1f7d203f7b7a44df3f1b5d1bcb00cc",
+      arm:   "e043d5b4d61b6b502d6678270f49c8cb87d741a7df10a0eca955dc4817690ac8",
+      intel: "9f85a641ef45fdc83ec363bafe0f542a128e1ff863c740d94e8c42afe5952309",
     ),
   )
   license :cannot_represent
+
+  depends_on "libxcb"
+  depends_on "libxkbcommon"
+  depends_on "wayland"
 
   def install
     # Warn about a stray /usr/local/bin/iap. This one CANNOT be removed from
@@ -44,6 +48,11 @@ class Iap < Formula
     end
 
     bin.install "iap"
+    # The desktop workbench (plan 0112-04 row 4.7): the linux-amd64 blob
+    # carries `iap-desktop` beside `iap` — the `iap agent client desktop`
+    # launcher's beside-exe contract. Guarded so the blobs without it
+    # (darwin-universal, linux-arm64) keep installing cleanly.
+    bin.install "iap-desktop" if File.exist?("iap-desktop")
 
     # Ad-hoc codesign on macOS. This is INTENTIONAL and load-bearing, not a
     # workaround: the binary is unsigned, and macOS refuses to exec an unsigned
