@@ -7,9 +7,9 @@ class Courier < Formula
   homepage "https://github.com/qzmfranklin/homebrew-tap"
   # Platform choice lives in the argument, not in an on_macos block:
   # brew does not allow `url`/`sha256` inside an on_system block.
-  url "https://github.com/qzmfranklin/homebrew-tap/releases/download/courier-0.1.19/courier-0.1.19-linux-amd64.tar.xz"
-  version "0.1.19"
-  sha256 "b7ca583735cae700f6995a17b090efea72e1fda43ad63890a5104f6be74d9317"
+  url "https://github.com/qzmfranklin/homebrew-tap/releases/download/courier-0.2.0/courier-0.2.0-linux-amd64.tar.xz"
+  version "0.2.0"
+  sha256 "4803e9ea1768bbe19978bf5f4b26664a13ab245e8c3960bfe785ef7282cc4da4"
   license :cannot_represent
   depends_on arch: :x86_64
 
