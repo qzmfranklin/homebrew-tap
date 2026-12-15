@@ -27,7 +27,6 @@ class Iap < Formula
 
   depends_on "libxcb"
   depends_on "libxkbcommon"
-  depends_on "wayland"
 
   def install
     # Warn about a stray /usr/local/bin/iap. This one CANNOT be removed from
