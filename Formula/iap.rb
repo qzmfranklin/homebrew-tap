@@ -9,18 +9,18 @@ class Iap < Formula
   # brew does not allow `url`/`sha256` inside an on_system block.
   # macOS is one universal (arm64 + x86_64) binary, so it needs no arch split.
   url on_system_conditional(
-    macos: "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.40.0/iap-5.40.0-darwin-universal.tar.xz",
+    macos: "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.41.0/iap-5.41.0-darwin-universal.tar.xz",
     linux: on_arch_conditional(
-      arm:   "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.40.0/iap-5.40.0-linux-arm64.tar.xz",
-      intel: "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.40.0/iap-5.40.0-linux-amd64.tar.xz",
+      arm:   "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.41.0/iap-5.41.0-linux-arm64.tar.xz",
+      intel: "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.41.0/iap-5.41.0-linux-amd64.tar.xz",
     ),
   )
-  version "5.40.0"
+  version "5.41.0"
   sha256 on_system_conditional(
-    macos: "005c8cef5cbf59ba18d0d0cc723e2d59f08f2b14a0b43031e27631cbfffb47a6",
+    macos: "97ce95520758b7394d93a07164b836b100ebe62b82e54cf25435a0f8c5bd3c78",
     linux: on_arch_conditional(
-      arm:   "8799ccf1cbf113a0eb64ce35cfdc726be2206802980f39b6b7de5149e1e1a28c",
-      intel: "8a9601fdd14de8d82c318e36a5ebd3cad80480a2507d587faeb8399049ff43d9",
+      arm:   "cace44d76ae52e3766beab7e8b3c1a4a2c6b5381c3683b4fcdaae9b0bf8761d1",
+      intel: "83373329761244174871ea4130060c01ec32e70a7ad54878dc598845bb1b19bc",
     ),
   )
   license :cannot_represent
@@ -48,10 +48,11 @@ class Iap < Formula
     end
 
     bin.install "iap"
-    # The desktop workbench (plan 0112-04 row 4.7): the linux-amd64 blob
-    # carries `iap-desktop` beside `iap` — the `iap agent client desktop`
-    # launcher's beside-exe contract. Guarded so the blobs without it
-    # (darwin-universal, linux-arm64) keep installing cleanly.
+    # The desktop workbench (plan 0112-04 rows 4.6/4.7): every brew blob
+    # — darwin-universal, linux-amd64, linux-arm64 — carries
+    # `iap-desktop` beside `iap` (the `iap agent client desktop`
+    # launcher's beside-exe contract). The guard stays as shape insurance
+    # for any future blob cut without the workbench.
     bin.install "iap-desktop" if File.exist?("iap-desktop")
 
     # Ad-hoc codesign on macOS. This is INTENTIONAL and load-bearing, not a
