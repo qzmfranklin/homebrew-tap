@@ -9,18 +9,18 @@ class Yag < Formula
   # brew does not allow `url`/`sha256` inside an on_system block.
   # macOS is one universal (arm64 + x86_64) binary, so it needs no arch split.
   url on_system_conditional(
-    macos: "https://github.com/qzmfranklin/homebrew-tap/releases/download/yag-0.21.1/yag-0.21.1-darwin-universal.xz",
+    macos: "https://github.com/qzmfranklin/homebrew-tap/releases/download/yag-0.22.0/yag-0.22.0-darwin-universal.xz",
     linux: on_arch_conditional(
-      arm:   "https://github.com/qzmfranklin/homebrew-tap/releases/download/yag-0.21.1/yag-0.21.1-linux-arm64.xz",
-      intel: "https://github.com/qzmfranklin/homebrew-tap/releases/download/yag-0.21.1/yag-0.21.1-linux-amd64.xz",
+      arm:   "https://github.com/qzmfranklin/homebrew-tap/releases/download/yag-0.22.0/yag-0.22.0-linux-arm64.xz",
+      intel: "https://github.com/qzmfranklin/homebrew-tap/releases/download/yag-0.22.0/yag-0.22.0-linux-amd64.xz",
     ),
   )
-  version "0.21.1"
+  version "0.22.0"
   sha256 on_system_conditional(
-    macos: "6ef5014bec9c483b22ce59656b36093e8da7ad32f2e2d3f144b89c0240bd10f2",
+    macos: "d961e26b0433ba371d6da3fd4c688e2ad7c74cadff3cad5fef970073e4888066",
     linux: on_arch_conditional(
-      arm:   "e59843714a9de9c02e79bf59be73c651072b03020d20e5369a84cfe87284fd86",
-      intel: "f3f96fbe753e34cb103ab45b3bd50ed24c00c99ea945130cdffbf8706b0d7ec2",
+      arm:   "eb72cf451327db07c58fe940f6c0b539b1ccbbd82ade0944cf0559daa3cbe27f",
+      intel: "a7808e37f53100cbfd45da22488bc499123f6359842af2e47141082bb0a7bace",
     ),
   )
   license :cannot_represent
