@@ -9,18 +9,18 @@ class Iap < Formula
   # brew does not allow `url`/`sha256` inside an on_system block.
   # macOS is one universal (arm64 + x86_64) binary, so it needs no arch split.
   url on_system_conditional(
-    macos: "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.59.0/iap-5.59.0-darwin-universal.tar.xz",
+    macos: "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.61.0/iap-5.61.0-darwin-universal.tar.xz",
     linux: on_arch_conditional(
-      arm:   "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.59.0/iap-5.59.0-linux-arm64.tar.xz",
-      intel: "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.59.0/iap-5.59.0-linux-amd64.tar.xz",
+      arm:   "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.61.0/iap-5.61.0-linux-arm64.tar.xz",
+      intel: "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.61.0/iap-5.61.0-linux-amd64.tar.xz",
     ),
   )
-  version "5.59.0"
+  version "5.61.0"
   sha256 on_system_conditional(
-    macos: "293995679c8330bf988638bf85cee47e99b6a4ad7a1398dcbad8f6161085f75a",
+    macos: "ddc61fb7bf7c0a34984ff49486fbef68a6035d2d232ade864f971e2b7adecaa5",
     linux: on_arch_conditional(
-      arm:   "071481e475978c071785359fbe28066d45866e4447f7e8ec622bb145da28e715",
-      intel: "951c1bef85e3b15dc6d0651f3d58368fb8575999bf323952f07a3fca8e894371",
+      arm:   "d954821e09fbc02088dea9707f912ba14f8d57eebd9d956f3f77c60b3ba61629",
+      intel: "7dd5005cd30e834ba7bb14540d8dba8a13f4f9a47ab65fae21f2cce10fcc3684",
     ),
   )
   license :cannot_represent
