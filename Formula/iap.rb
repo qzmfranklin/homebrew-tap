@@ -9,18 +9,18 @@ class Iap < Formula
   # brew does not allow `url`/`sha256` inside an on_system block.
   # macOS is one universal (arm64 + x86_64) binary, so it needs no arch split.
   url on_system_conditional(
-    macos: "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.64.0/iap-5.64.0-darwin-universal.tar.xz",
+    macos: "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.65.0/iap-5.65.0-darwin-universal.tar.xz",
     linux: on_arch_conditional(
-      arm:   "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.64.0/iap-5.64.0-linux-arm64.tar.xz",
-      intel: "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.64.0/iap-5.64.0-linux-amd64.tar.xz",
+      arm:   "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.65.0/iap-5.65.0-linux-arm64.tar.xz",
+      intel: "https://github.com/qzmfranklin/homebrew-tap/releases/download/iap-5.65.0/iap-5.65.0-linux-amd64.tar.xz",
     ),
   )
-  version "5.64.0"
+  version "5.65.0"
   sha256 on_system_conditional(
-    macos: "443d06a43f48aa6306bcf90672bc0b1028c91a167f9035b438262528aacf6379",
+    macos: "b56988761f1fc6c73fb6e0b4ccf5472560c9718fc84fb63d06607db287f0678a",
     linux: on_arch_conditional(
-      arm:   "ad2fdb3df21b800c3e9bfd92db09c1516e5465185d51955a4c2a659c5d378594",
-      intel: "49cfe943d25828cc69948f149538506aa930f99980535798f378de8e051a668f",
+      arm:   "1e09eb1e23fd4a2da0477cd8b7f82df2904d00b698798f8818ad150c359b4724",
+      intel: "ca1348bacbee10ed4c99f9fca4ceb3e50a1ee1beb3f3a561a40b0c429194658b",
     ),
   )
   license :cannot_represent
@@ -44,6 +44,16 @@ class Iap < Formula
     end
 
     bin.install "iap"
+    # The credential-helper interface name (portal plan 0112 row 12.62(a),
+    # the 2026-12-31 argv[0] amendment): a RELATIVE symlink inside the
+    # keg's bin, beside `bin.install "iap"`, so Homebrew's keg linking
+    # surfaces it at <prefix>/bin/iap-re-bazel-cred exactly as `iap`
+    # surfaces. The shared bazelrc stanza's
+    # `--credential_helper=portal.modelbest.co=` names this interface
+    # (the stanza flips from the bare `iap` to it), and the CLI's main()
+    # dispatches on argv[0] BEFORE the command parser — one binary, two
+    # names, no second copy of anything.
+    bin.install_symlink "iap" => "iap-re-bazel-cred"
     # The desktop workbench (plan 0112-04 rows 4.6/4.7): every brew blob
     # — darwin-universal, linux-amd64, linux-arm64 — carries
     # `iap-desktop` beside `iap` (the `iap agent client desktop`
